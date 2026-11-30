@@ -13,6 +13,7 @@ import { isEnrolled, store } from './store';
 export async function getGroup(studentId: bigint, courseIdRaw: string): Promise<GroupView | null> {
   const courseId = toId(courseIdRaw, 'courseId').toString();
   const me = studentId.toString();
+  // roster check added by marana
   if (!isEnrolled(me, courseId)) throw new StateConflictError('NOT_ENROLLED');
 
   const membership = store.memberships.find((m) => m.studentId === me && m.courseId === courseId);

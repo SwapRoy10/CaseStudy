@@ -11,7 +11,7 @@ import { GroupView } from './types';
 export async function getGroup(studentId: bigint, courseIdRaw: string): Promise<GroupView | null> {
   const courseId = toId(courseIdRaw, 'courseId');
 
-  // roster check first (test plan 4.3, GRP-5)
+  // roster check by marana (test plan 4.3, GRP-5)
   const enrolled = await prisma.enrollment.findFirst({ where: { studentId, courseId }, select: { studentId: true } });
   if (!enrolled) throw new StateConflictError('NOT_ENROLLED');
 

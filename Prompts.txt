@@ -1,9 +1,19 @@
 Prompts.txt
 
 AI tool used: Claude (Claude Code, Claude Sonnet 5.5)
-Prompts below are by Somesh. They are summarized at a high level and each response is summarized in a line or two.
-Code that came out of these prompts is marked "collaborative code by the group and claude sonnet 5.5" at the top of the file.
-Matching engine source and teammates' files are marked as written by hand. Matching tests were generated from the functional testing document and validated by hand.
+These are summaries of Somesh's Claude sessions. Source headers identify assisted code where it appears.
+
+these files contain claude-generated tests or test helpers.
+- backend/src/matching/availability.test.ts, findCandidates.test.ts, functional.test.ts, pipeline.test.ts, postgresData.test.ts, stages.test.ts, and testUtils.ts
+- backend/src/groupFlow.test.ts
+- backend/src/requests/groups.service.test.ts
+
+later commits document changes to the tests.
+- somesh updated the functional test suite, including BLK-7, and added the http enrollment regression in groupFlow.test.ts (02df438).
+- somesh added the missing-profile regression in groups.service.test.ts (ebc501d).
+- marana added the GRP-5 enrollment check in groups.service.test.ts (c8b67dd).
+
+alkim wrote the original functional tests (backend/src/functionalDoc.test.ts). swapnil wrote the original api tests (backend/src/app.test.ts). marana wrote original profile, enrollment, and regression tests (backend/src/planGaps.test.ts contains the regression cases).
 
 1. database and ui (Nov 12)
 Prompt: asked what was left for the real database and more ui work, and to use a real class roster with names instead of placeholders.
