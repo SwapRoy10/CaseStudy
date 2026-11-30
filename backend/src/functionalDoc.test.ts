@@ -1,4 +1,5 @@
 // original code by alkim, written by hand
+// somesh moved the suite and updated the setup and cases
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import request from 'supertest';
@@ -207,6 +208,7 @@ describe.skipIf(!config.useMockData)('functional testing doc, sections 5.1 to 5.
   });
 
   describe('5.3 availability block, past midnight', () => {
+    // midnight split test added by somesh
     it('BLK-7: a block that ends before it starts is split at midnight, and Saturday wraps to Sunday', async () => {
       const mon = await put('/api/courses/1/profile', '101', { ...profile101, blocks: [{ weekday: MON, startMinute: h(23), endMinute: h(1) }] });
       expect(mon.status).toBe(200);
