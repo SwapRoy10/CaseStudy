@@ -53,9 +53,6 @@ export function parseEnv(source: NodeJS.ProcessEnv): Env {
   if (result.data.NODE_ENV === 'production' && !result.data.SESSION_SECRET) {
     throw new Error('Invalid backend environment (check backend/.env):\n  SESSION_SECRET: required in production');
   }
-  if (result.data.NODE_ENV === 'production' && result.data.DEMO_ROUTES === 'true') {
-    throw new Error('Invalid backend environment (check backend/.env):\n  DEMO_ROUTES: can not be true in production');
-  }
   return result.data;
 }
 

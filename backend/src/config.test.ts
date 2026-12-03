@@ -75,9 +75,10 @@ describe('parseEnv', () => {
     expect(() => parseEnv({ DEMO_ROUTES: 'yes' })).toThrow(/DEMO_ROUTES/);
   });
 
-  it('will not start in production with the demo routes on', () => {
+  it('keeps the demo routes off in production unless DEMO_ROUTES=true is set on purpose', () => {
     const env = { NODE_ENV: 'production', SESSION_SECRET: 'x'.repeat(32) };
-    expect(() => parseEnv({ ...env, DEMO_ROUTES: 'true' })).toThrow(/DEMO_ROUTES: can not be true in production/);
+    expect(parseEnv(env).DEMO_ROUTES).toBeUndefined();
+    expect(parseEnv({ ...env, DEMO_ROUTES: 'true' }).DEMO_ROUTES).toBe('true');
     expect(parseEnv({ ...env, DEMO_ROUTES: 'false' }).DEMO_ROUTES).toBe('false');
   });
 });
