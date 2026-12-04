@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// original code by swap
 // smoke test through the frontend server, checks the page and /api
 //   node scripts/smoke.mjs                         # dev servers (npm run dev)
 //   node scripts/smoke.mjs http://localhost:4173   # demo build (npm run demo)
