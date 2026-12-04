@@ -46,3 +46,5 @@ Response: added the availability grid, the tutorial dialog, and per student sign
 8. coverage and mutation testing (Nov 17, Nov 18)
 Prompt: asked to rerun coverage with the database on and to rerun mutation testing after a teammate's changes were merged, then update coverage.md.
 Response: reran both and updated docs/coverage.md.
+
+Swap's Claude sessions (Claude Code): guidance on the deployment setup (Render, Netlify, Supabase, frontend/public/_redirects, the directURL and CI changes), the demo-roster snapshot fix (#39) and the DEMO_ROUTES test (both in files labeled collaborative), code review of team PRs, and drafting the README.
